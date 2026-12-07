@@ -10,3 +10,6 @@ source: .
 exclude:
   - "gen_arm32asm"
   - "tests"
+safe: true
+kramdown:
+  parse_block_html: true

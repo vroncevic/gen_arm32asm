@@ -55,3 +55,8 @@ class TestGenProCommand(unittest.TestCase):
         definition = GenProCommandDefinition()
         executor = GenProCommandExecutor(definition)
         self.assertTrue(isinstance(str(executor), str))
+
+    def test_executor_get_definition(self) -> None:
+        definition = GenProCommandDefinition()
+        executor = GenProCommandExecutor(definition)
+        self.assertEqual(executor.get_definition(), definition)

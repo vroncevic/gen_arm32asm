@@ -8,12 +8,10 @@ on:
     branches: [ master, main ]
     paths:
       - 'gen_arm32asm/**/*.py'
-      - 'setup.py'
   pull_request:
     branches: [ master, main ]
     paths:
       - 'gen_arm32asm/**/*.py'
-      - 'setup.py'
 
 jobs:
   interface_gate:
