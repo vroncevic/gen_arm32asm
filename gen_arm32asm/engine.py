@@ -4,7 +4,7 @@
 Module
     engine.py
 Copyright
-    Copyright (C) 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_arm32asm is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -27,17 +27,18 @@ from sys import stdout
 
 from ats_utilities.base.engine import Base
 from ats_utilities.logger.ilogger import ILogger
-from ats_utilities.exceptions import ATSValueError, ATSTypeError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
+from ats_utilities.exceptions.ats_type_error import ATSTypeError
 
 from gen_arm32asm.setup.bundle import GenARM32ASMBundle
 from gen_arm32asm.setup.validator import GenARM32ASMBundleValidator
 from gen_arm32asm.infrastructure.cli.icli import ICLI
 
 __author__ = 'Vladimir Roncevic'
-__copyright__ = '(C) 2026, https://vroncevic.github.io/gen_arm32asm'
+__copyright__ = '(C) 2027, https://vroncevic.github.io/gen_arm32asm'
 __credits__ = ['Vladimir Roncevic', 'Python Software Foundation']
 __license__ = 'https://github.com/vroncevic/gen_arm32asm/blob/dev/LICENSE'
-__version__ = '1.0.8'
+__version__ = '1.0.9'
 __maintainer__ = 'Vladimir Roncevic'
 __email__ = 'elektron.ronca@gmail.com'
 __status__ = 'Updated'
@@ -94,7 +95,7 @@ class GenARM32ASM(Base):
             )
 
             # Setting up logger for tool engine
-            self._logger = self.get_context().logger
+            self._logger = self.get_bundle().context_bundle.logger
             self._logger.write_log(INFO, '✅ gen_arm32asm: engine initialized successfully!')
 
         except (ATSValueError, ATSTypeError) as exc:
@@ -127,13 +128,13 @@ class GenARM32ASM(Base):
                 self._logger.write_log(INFO, '✅ gen_arm32asm: exiting successfully!')
                 return True
 
-            self._logger.write_log(ERROR, '❌ gen_arm32asm: engine not initialized!')
+            stdout.write('❌ gen_arm32asm: engine not initialized!\n')
             return False
 
         except (ATSValueError, ATSTypeError) as exc:
-            self._logger.write_log(ERROR, f'❌ gen_arm32asm: {exc}!')
+            stdout.write(f'❌ gen_arm32asm: {exc}!\n')
             return False
 
         except Exception as exc:
-            self._logger.write_log(ERROR, f'❌ gen_arm32asm unexpected exception: {exc}!')
+            stdout.write(f'❌ gen_arm32asm unexpected exception: {exc}!\n')
             return False
